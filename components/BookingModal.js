@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { X, Calendar, Clock, CheckCircle, AlertCircle } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
 
 function formatDate(dateStr) {
   if (!dateStr) return ''
@@ -23,22 +24,24 @@ function formatTime(timeStr) {
   return `${displayHour}:${minutes} ${ampm}`
 }
 
-const BOOKING_TYPES = [
-  {
-    id: 'drop_in',
-    label: 'Drop-in Class',
-    price: '€15',
-    description: 'Single class, pay per session',
-  },
-  {
-    id: 'monthly',
-    label: 'Monthly Membership',
-    price: '€50',
-    description: 'Unlimited classes for one month',
-  },
-]
-
 export default function BookingModal({ isOpen, onClose, selectedClass }) {
+  const { t } = useLanguage()
+
+  const BOOKING_TYPES = [
+    {
+      id: 'drop_in',
+      label: t('booking.dropin_label'),
+      price: '€15',
+      description: t('booking.dropin_desc'),
+    },
+    {
+      id: 'monthly',
+      label: t('booking.monthly_label'),
+      price: '€50',
+      description: t('booking.monthly_desc'),
+    },
+  ]
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -93,13 +96,13 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
 
   const validate = () => {
     const newErrors = {}
-    if (!formData.name.trim()) newErrors.name = 'Name is required.'
+    if (!formData.name.trim()) newErrors.name = t('booking.error_name')
     if (!formData.email.trim()) {
-      newErrors.email = 'Email is required.'
+      newErrors.email = t('booking.error_email_required')
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address.'
+      newErrors.email = t('booking.error_email_invalid')
     }
-    if (!formData.bookingType) newErrors.bookingType = 'Please select a booking type.'
+    if (!formData.bookingType) newErrors.bookingType = t('booking.error_type')
     return newErrors
   }
 
@@ -214,7 +217,7 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 marginBottom: '0.25rem',
               }}
             >
-              Reserve Your Spot
+              {t('booking.title')}
             </p>
             <h2
               style={{
@@ -313,20 +316,22 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 marginBottom: '0.75rem',
               }}
             >
-              Booking Confirmed
+              {t('booking.success_title')}
             </h3>
             <p style={{ color: '#9ca3af', lineHeight: '1.6', marginBottom: '0.5rem' }}>
-              Your spot in <strong style={{ color: '#FAFAFA' }}>{selectedClass?.title}</strong> has been reserved.
+              {t('booking.success_msg')}{' '}
+              <strong style={{ color: '#FAFAFA' }}>{selectedClass?.title}</strong>
             </p>
             <p style={{ color: '#6B7280', fontSize: '0.875rem', marginBottom: '2rem' }}>
-              A confirmation will be sent to <strong style={{ color: '#9ca3af' }}>{formData.email}</strong>.
+              {t('booking.success_email')}{' '}
+              <strong style={{ color: '#9ca3af' }}>{formData.email}</strong>.
             </p>
             <button
               onClick={onClose}
               className="btn-primary"
               style={{ margin: '0 auto' }}
             >
-              Close
+              {t('booking.success_close')}
             </button>
           </div>
         ) : (
@@ -353,14 +358,14 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
 
             {/* Name */}
             <div style={{ marginBottom: '1.125rem' }}>
-              <label htmlFor="name" style={labelStyle}>Full Name</label>
+              <label htmlFor="name" style={labelStyle}>{t('booking.name_label')}</label>
               <input
                 id="name"
                 name="name"
                 type="text"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Your full name"
+                placeholder={t('booking.name_placeholder')}
                 style={errors.name ? inputErrorStyle : inputStyle}
                 onFocus={(e) => {
                   if (!errors.name) {
@@ -382,14 +387,14 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
 
             {/* Email */}
             <div style={{ marginBottom: '1.125rem' }}>
-              <label htmlFor="email" style={labelStyle}>Email Address</label>
+              <label htmlFor="email" style={labelStyle}>{t('booking.email_label')}</label>
               <input
                 id="email"
                 name="email"
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="you@example.com"
+                placeholder={t('booking.email_placeholder')}
                 style={errors.email ? inputErrorStyle : inputStyle}
                 onFocus={(e) => {
                   if (!errors.email) {
@@ -412,9 +417,9 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
             {/* Phone */}
             <div style={{ marginBottom: '1.5rem' }}>
               <label htmlFor="phone" style={labelStyle}>
-                Phone Number{' '}
+                {t('booking.phone_label')}{' '}
                 <span style={{ color: '#4b5563', textTransform: 'none', letterSpacing: 0, fontWeight: '400' }}>
-                  (optional)
+                  {t('booking.phone_optional')}
                 </span>
               </label>
               <input
@@ -423,7 +428,7 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 type="tel"
                 value={formData.phone}
                 onChange={handleChange}
-                placeholder="+39 000 000 0000"
+                placeholder={t('booking.phone_placeholder')}
                 style={inputStyle}
                 onFocus={(e) => {
                   e.target.style.borderColor = '#D4820A'
@@ -438,7 +443,7 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
 
             {/* Booking type selection */}
             <div style={{ marginBottom: '1.75rem' }}>
-              <label style={labelStyle}>Booking Type</label>
+              <label style={labelStyle}>{t('booking.type_label')}</label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {BOOKING_TYPES.map((type) => {
                   const isSelected = formData.bookingType === type.id
@@ -526,11 +531,11 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 cursor: isSubmitting ? 'not-allowed' : 'pointer',
               }}
             >
-              {isSubmitting ? 'Confirming...' : 'Confirm Booking'}
+              {isSubmitting ? t('booking.submitting') : t('booking.submit')}
             </button>
 
             <p style={{ color: '#4b5563', fontSize: '0.75rem', textAlign: 'center', marginTop: '0.875rem' }}>
-              Payment is collected at the studio. Your spot is reserved once submitted.
+              {t('booking.payment_note')}
             </p>
           </form>
         )}

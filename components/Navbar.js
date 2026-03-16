@@ -4,11 +4,14 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
+  const { t } = useLanguage()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,9 +27,9 @@ export default function Navbar() {
   }, [pathname])
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/classes', label: 'Classes' },
-    { href: '/about', label: 'About' },
+    { href: '/', labelKey: 'nav.home' },
+    { href: '/classes', labelKey: 'nav.classes' },
+    { href: '/about', labelKey: 'nav.about' },
   ]
 
   const isActive = (href) => {
@@ -80,7 +83,7 @@ export default function Navbar() {
               letterSpacing: '-0.01em',
             }}
           >
-            It's{' '}
+            It&apos;s{' '}
           </span>
           <span
             style={{
@@ -111,11 +114,12 @@ export default function Navbar() {
               className={`nav-link${isActive(link.href) ? ' active' : ''}`}
               style={{ fontWeight: '500' }}
             >
-              {link.label}
+              {t(link.labelKey)}
             </Link>
           ))}
+          <LanguageSwitcher />
           <Link href="/classes" className="btn-primary" style={{ padding: '0.5rem 1.25rem', fontSize: '0.8rem' }}>
-            Book a Class
+            {t('nav.book')}
           </Link>
         </div>
 
@@ -167,12 +171,15 @@ export default function Navbar() {
                 transition: 'color 0.2s ease',
               }}
             >
-              {link.label}
+              {t(link.labelKey)}
             </Link>
           ))}
-          <div style={{ marginTop: '1.25rem' }}>
+          <div style={{ marginTop: '1.25rem', marginBottom: '1rem' }}>
+            <LanguageSwitcher />
+          </div>
+          <div>
             <Link href="/classes" className="btn-primary" style={{ width: '100%', justifyContent: 'center' }}>
-              Book a Class
+              {t('nav.book')}
             </Link>
           </div>
         </div>

@@ -3,40 +3,43 @@
 import { Instagram } from 'lucide-react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
 
 const teachers = [
   {
     name: 'Federico Molendi',
-    title: 'Head Teacher & Artistic Director',
+    titleKey: null,
+    titleStatic: 'Head Teacher & Artistic Director',
     initial: 'F',
     instagram: 'https://www.instagram.com/federico.molendi/',
     instagramHandle: '@federico.molendi',
-    bio: 'Federico is the visionary behind It\'s Salsa Movement. With years of training and performing in Cuba and across Europe, he brings the authentic fire of Cuban salsa and the polished elegance of New York style to every lesson. Federico believes that salsa is not just a dance — it is a dialogue between partners, a celebration of culture, and a window to your inner rhythm. His classes are energetic, precise, and above all, joyful.',
+    bio: "Federico is the visionary behind It's Salsa Movement. With years of training and performing in Cuba and across Europe, he brings the authentic fire of Cuban salsa and the polished elegance of New York style to every lesson. Federico believes that salsa is not just a dance — it is a dialogue between partners, a celebration of culture, and a window to your inner rhythm. His classes are energetic, precise, and above all, joyful.",
     specialties: ['Cuban Salsa', 'New York On1', 'Choreography', 'Performance'],
   },
   {
     name: 'Pavle Popovic',
-    title: 'Mambo & On2 Partnerwork Specialist',
+    titleStatic: 'Mambo & On2 Partnerwork Specialist',
     initial: 'P',
     instagram: 'https://www.instagram.com/pavlepopovic204/',
     instagramHandle: '@pavlepopovic204',
     extraLink: 'https://www.instagram.com/themamboguild/',
     extraLinkLabel: '@themamboguild',
-    bio: 'Pavle specialises in the New York On2 style — the mambo-rooted salsa that pulses with jazz sophistication and precise musicality. Deeply influenced by the legendary instructors of the New York salsa scene, Pavle has developed a teaching method that makes the complex feel accessible. His focus is on fundamental connection, body mechanics, and hearing the clave within the music. Whether you are a beginner discovering On2 for the first time or an intermediate dancer refining your technique, Pavle\'s classes will transform how you move.',
+    bio: "Pavle specialises in the New York On2 style — the mambo-rooted salsa that pulses with jazz sophistication and precise musicality. Deeply influenced by the legendary instructors of the New York salsa scene, Pavle has developed a teaching method that makes the complex feel accessible. His focus is on fundamental connection, body mechanics, and hearing the clave within the music. Whether you are a beginner discovering On2 for the first time or an intermediate dancer refining your technique, Pavle's classes will transform how you move.",
     specialties: ['New York On2', 'Partnerwork', 'Musicality', 'Footwork & Shines'],
   },
   {
     name: 'Roberta Bagaglini',
-    title: 'Lady Styling Teacher',
+    titleStatic: 'Lady Styling Teacher',
     initial: 'R',
     instagram: 'https://www.instagram.com/roberta_bagaglini/',
     instagramHandle: '@roberta_bagaglini',
-    bio: 'Roberta brings grace, power, and soul to lady styling. Trained in Latin dance, contemporary movement, and body isolations, she has crafted a unique approach to feminine expression in salsa. Her classes focus on arm styling, body waves, hip movement, footwork, and the art of being fully present in your own body while dancing with a partner. Roberta\'s warm, encouraging teaching style makes every student feel confident and beautiful on the dance floor, regardless of experience level.',
+    bio: "Roberta brings grace, power, and soul to lady styling. Trained in Latin dance, contemporary movement, and body isolations, she has crafted a unique approach to feminine expression in salsa. Her classes focus on arm styling, body waves, hip movement, footwork, and the art of being fully present in your own body while dancing with a partner. Roberta's warm, encouraging teaching style makes every student feel confident and beautiful on the dance floor, regardless of experience level.",
     specialties: ['Lady Styling', 'Body Isolation', 'Arm Styling', 'Feminine Expression'],
   },
 ]
 
 function TeacherCard({ teacher, index }) {
+  const { t } = useLanguage()
   const avatarColors = ['#D4820A', '#b86d08', '#8a5206']
   const avatarBg = avatarColors[index % avatarColors.length]
 
@@ -120,7 +123,7 @@ function TeacherCard({ teacher, index }) {
               margin: 0,
             }}
           >
-            {teacher.title}
+            {teacher.titleStatic}
           </p>
         </div>
       </div>
@@ -151,7 +154,7 @@ function TeacherCard({ teacher, index }) {
             marginBottom: '0.75rem',
           }}
         >
-          Specialties
+          {t('about_page.specialties_label')}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
           {teacher.specialties.map((s) => (
@@ -223,7 +226,7 @@ function TeacherCard({ teacher, index }) {
           >
             <Instagram size={16} />
             {teacher.extraLinkLabel}
-            <span style={{ color: '#4b5563', fontSize: '0.75rem' }}>Online School</span>
+            <span style={{ color: '#4b5563', fontSize: '0.75rem' }}>{t('about_page.online_school')}</span>
           </a>
         )}
       </div>
@@ -232,6 +235,8 @@ function TeacherCard({ teacher, index }) {
 }
 
 export default function AboutPage() {
+  const { t } = useLanguage()
+
   return (
     <>
       {/* Page hero */}
@@ -265,7 +270,7 @@ export default function AboutPage() {
                 marginBottom: '0.75rem',
               }}
             >
-              Our Team
+              {t('about_page.eyebrow')}
             </p>
             <h1
               style={{
@@ -278,7 +283,7 @@ export default function AboutPage() {
                 letterSpacing: '-0.01em',
               }}
             >
-              Meet Our Teachers
+              {t('about_page.heading')}
             </h1>
             <div
               style={{
@@ -296,9 +301,7 @@ export default function AboutPage() {
                 margin: 0,
               }}
             >
-              It&apos;s Salsa Movement is built on the passion and expertise of three dedicated instructors. Together,
-              they cover the full spectrum of salsa — from the roots of Cuban rhythm to the sophistication of New
-              York style and the artistry of lady technique.
+              {t('about_page.divider_text')}
             </p>
           </div>
         </div>
@@ -334,7 +337,7 @@ export default function AboutPage() {
               marginBottom: '0.75rem',
             }}
           >
-            Our Philosophy
+            {t('about_page.philosophy_eyebrow')}
           </p>
           <h2
             style={{
@@ -346,7 +349,7 @@ export default function AboutPage() {
               lineHeight: '1.2',
             }}
           >
-            Dance is a Language
+            {t('about_page.philosophy_heading')}
           </h2>
           <div
             style={{
@@ -364,7 +367,7 @@ export default function AboutPage() {
               marginBottom: '1.5rem',
             }}
           >
-            At It&apos;s Salsa Movement, we believe that dance transcends technique. Yes, we teach steps, timing, and connection — but above all, we help you find your own voice in the music. Salsa is a living tradition, passed from generation to generation in social dance halls from Havana to New York, and we are proud to carry it forward in Roma.
+            {t('about_page.philosophy_p1')}
           </p>
           <p
             style={{
@@ -374,10 +377,10 @@ export default function AboutPage() {
               marginBottom: '3rem',
             }}
           >
-            Our classes are welcoming, our community is warm, and our door is open to anyone who feels the pull of the rhythm. You do not need experience, a partner, or any special talent — just curiosity and a willingness to move.
+            {t('about_page.philosophy_p2')}
           </p>
           <Link href="/classes" className="btn-primary">
-            Join a Class
+            {t('about_page.philosophy_cta')}
             <ArrowRight size={16} />
           </Link>
         </div>

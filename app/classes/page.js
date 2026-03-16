@@ -5,8 +5,10 @@ import { supabase } from '@/lib/supabase'
 import ClassCard from '@/components/ClassCard'
 import BookingModal from '@/components/BookingModal'
 import { Calendar, RefreshCw } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function ClassesPage() {
+  const { t } = useLanguage()
   const [classes, setClasses] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -54,11 +56,10 @@ export default function ClassesPage() {
   }
 
   const filters = [
-    { id: 'all', label: 'All Classes' },
-    { id: 'Beginner', label: 'Beginner' },
-    { id: 'Intermediate', label: 'Intermediate' },
-    { id: 'Advanced', label: 'Advanced' },
-    { id: 'All Levels', label: 'All Levels' },
+    { id: 'all', labelKey: 'classes_page.filter_all' },
+    { id: 'Beginner', labelKey: 'classes_page.filter_beginner' },
+    { id: 'Intermediate', labelKey: 'classes_page.filter_intermediate' },
+    { id: 'Advanced', labelKey: 'classes_page.filter_advanced' },
   ]
 
   const filteredClasses =
@@ -112,7 +113,7 @@ export default function ClassesPage() {
               marginBottom: '0.75rem',
             }}
           >
-            Schedule
+            {t('classes_page.eyebrow')}
           </p>
           <h1
             style={{
@@ -124,11 +125,10 @@ export default function ClassesPage() {
               letterSpacing: '-0.01em',
             }}
           >
-            Classes
+            {t('classes_page.heading')}
           </h1>
           <p style={{ color: '#6B7280', fontSize: '1rem', maxWidth: '520px', lineHeight: '1.7' }}>
-            All upcoming classes are listed below. Select a class and book your spot — payment is collected at
-            the studio.
+            {t('classes_page.sub')}
           </p>
         </div>
       </div>
@@ -165,7 +165,7 @@ export default function ClassesPage() {
                   }
                 }}
               >
-                {filter.label}
+                {t(filter.labelKey)}
               </button>
             ))}
 
@@ -278,12 +278,10 @@ export default function ClassesPage() {
                   marginBottom: '0.75rem',
                 }}
               >
-                {activeFilter === 'all' ? 'No Classes Scheduled' : `No ${activeFilter} Classes`}
+                {t('classes_page.empty_heading')}
               </h3>
               <p style={{ color: '#6B7280', marginBottom: '1.5rem' }}>
-                {activeFilter === 'all'
-                  ? 'There are no upcoming classes at the moment. Please check back soon.'
-                  : 'No classes match this filter. Try selecting a different level.'}
+                {t('classes_page.empty_sub')}
               </p>
               {activeFilter !== 'all' && (
                 <button
@@ -291,7 +289,7 @@ export default function ClassesPage() {
                   className="btn-outline"
                   style={{ cursor: 'pointer' }}
                 >
-                  View All Classes
+                  {t('classes_page.filter_all')}
                 </button>
               )}
             </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { MapPin, Clock, User, Calendar, Users } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
 
 function getLevelBadgeClass(level) {
   if (!level) return 'badge-all'
@@ -31,6 +32,8 @@ function formatTime(timeStr) {
 }
 
 export default function ClassCard({ classData, onBook }) {
+  const { t } = useLanguage()
+
   if (!classData) return null
 
   const {
@@ -49,6 +52,12 @@ export default function ClassCard({ classData, onBook }) {
   const spotsRemaining = (spots_total || 0) - (spots_booked || 0)
   const isFull = spotsRemaining <= 0
   const isAlmostFull = spotsRemaining > 0 && spotsRemaining < 5
+
+  const spotsLabel = isFull
+    ? t('card.fully_booked')
+    : isAlmostFull
+    ? `${t('card.only')} ${spotsRemaining} ${spotsRemaining === 1 ? t('card.spots_left') : t('card.spots_left_plural')}`
+    : `${spotsRemaining} ${t('card.spots_available')}`
 
   return (
     <div
@@ -184,11 +193,7 @@ export default function ClassCard({ classData, onBook }) {
               color: isFull ? '#ef4444' : isAlmostFull ? '#f97316' : '#9ca3af',
             }}
           >
-            {isFull
-              ? 'Fully booked'
-              : isAlmostFull
-              ? `Only ${spotsRemaining} spot${spotsRemaining === 1 ? '' : 's'} left`
-              : `${spotsRemaining} spots available`}
+            {spotsLabel}
           </span>
         </div>
 
@@ -236,7 +241,7 @@ export default function ClassCard({ classData, onBook }) {
           >
             &euro;15
           </span>
-          <span style={{ color: '#6B7280', fontSize: '0.75rem', marginLeft: '0.25rem' }}>drop-in</span>
+          <span style={{ color: '#6B7280', fontSize: '0.75rem', marginLeft: '0.25rem' }}>{t('card.drop_in')}</span>
         </div>
 
         <button
@@ -272,7 +277,7 @@ export default function ClassCard({ classData, onBook }) {
             }
           }}
         >
-          {isFull ? 'Fully Booked' : 'Book Now'}
+          {isFull ? t('card.fully_booked') : t('card.book_now')}
         </button>
       </div>
     </div>

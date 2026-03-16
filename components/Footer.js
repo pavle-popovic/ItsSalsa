@@ -2,9 +2,11 @@
 
 import Link from 'next/link'
 import { Instagram } from 'lucide-react'
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+  const { t } = useLanguage()
 
   return (
     <footer
@@ -48,7 +50,7 @@ export default function Footer() {
                   color: '#FAFAFA',
                 }}
               >
-                It's{' '}
+                It&apos;s{' '}
               </span>
               <span
                 style={{
@@ -70,7 +72,7 @@ export default function Footer() {
                 marginTop: '0.25rem',
               }}
             >
-              Where passion meets rhythm. Discover the joy of salsa in the heart of Roma.
+              {t('footer.tagline')}
             </p>
             <a
               href="https://www.instagram.com/itsalsamovement/"
@@ -106,13 +108,13 @@ export default function Footer() {
                 marginBottom: '1.25rem',
               }}
             >
-              Navigation
+              {t('footer.nav_heading')}
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
-                { href: '/', label: 'Home' },
-                { href: '/classes', label: 'Classes' },
-                { href: '/about', label: 'About Us' },
+                { href: '/', labelKey: 'nav.home' },
+                { href: '/classes', labelKey: 'nav.classes' },
+                { href: '/about', labelKey: 'nav.about' },
               ].map((link) => (
                 <li key={link.href}>
                   <Link
@@ -126,7 +128,7 @@ export default function Footer() {
                     onMouseEnter={(e) => (e.currentTarget.style.color = '#FAFAFA')}
                     onMouseLeave={(e) => (e.currentTarget.style.color = '#6B7280')}
                   >
-                    {link.label}
+                    {t(link.labelKey)}
                   </Link>
                 </li>
               ))}
@@ -145,7 +147,7 @@ export default function Footer() {
                 marginBottom: '1.25rem',
               }}
             >
-              Classes
+              {t('footer.classes_heading')}
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
@@ -185,7 +187,7 @@ export default function Footer() {
                 marginBottom: '1.25rem',
               }}
             >
-              Our Instructors
+              {t('footer.instructors_heading')}
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
@@ -219,10 +221,10 @@ export default function Footer() {
             </ul>
             <div style={{ marginTop: '1.5rem' }}>
               <p style={{ color: '#6B7280', fontSize: '0.875rem', marginBottom: '0.25rem' }}>
-                Dance Studio Roma
+                {t('footer.location')}
               </p>
               <p style={{ color: '#6B7280', fontSize: '0.875rem' }}>
-                Via Example 1, Roma
+                {t('footer.address')}
               </p>
             </div>
           </div>
@@ -241,10 +243,10 @@ export default function Footer() {
           }}
         >
           <p style={{ color: '#4b5563', fontSize: '0.8125rem', margin: 0 }}>
-            &copy; {currentYear} It&apos;s Salsa Movement. All rights reserved.
+            &copy; {currentYear} It&apos;s Salsa Movement. {t('footer.copyright')}
           </p>
           <p style={{ color: '#374151', fontSize: '0.8125rem', margin: 0 }}>
-            Crafted with passion for dance
+            {t('footer.crafted')}
           </p>
         </div>
       </div>
