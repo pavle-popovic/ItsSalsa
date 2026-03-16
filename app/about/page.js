@@ -13,7 +13,7 @@ const teachers = [
     initial: 'F',
     instagram: 'https://www.instagram.com/federico.molendi/',
     instagramHandle: '@federico.molendi',
-    bio: "Federico is the visionary behind It's Salsa Movement. With years of training and performing in Cuba and across Europe, he brings the authentic fire of Cuban salsa and the polished elegance of New York style to every lesson. Federico believes that salsa is not just a dance — it is a dialogue between partners, a celebration of culture, and a window to your inner rhythm. His classes are energetic, precise, and above all, joyful.",
+    bioKey: 'about_page.bio_federico',
     specialties: ['Cuban Salsa', 'New York On1', 'Choreography', 'Performance'],
   },
   {
@@ -24,7 +24,7 @@ const teachers = [
     instagramHandle: '@pavlepopovic204',
     extraLink: 'https://www.instagram.com/themamboguild/',
     extraLinkLabel: '@themamboguild',
-    bio: "Pavle specialises in the New York On2 style — the mambo-rooted salsa that pulses with jazz sophistication and precise musicality. Deeply influenced by the legendary instructors of the New York salsa scene, Pavle has developed a teaching method that makes the complex feel accessible. His focus is on fundamental connection, body mechanics, and hearing the clave within the music. Whether you are a beginner discovering On2 for the first time or an intermediate dancer refining your technique, Pavle's classes will transform how you move.",
+    bioKey: 'about_page.bio_pavle',
     specialties: ['New York On2', 'Partnerwork', 'Musicality', 'Footwork & Shines'],
   },
   {
@@ -33,7 +33,7 @@ const teachers = [
     initial: 'R',
     instagram: 'https://www.instagram.com/roberta_bagaglini/',
     instagramHandle: '@roberta_bagaglini',
-    bio: "Roberta brings grace, power, and soul to lady styling. Trained in Latin dance, contemporary movement, and body isolations, she has crafted a unique approach to feminine expression in salsa. Her classes focus on arm styling, body waves, hip movement, footwork, and the art of being fully present in your own body while dancing with a partner. Roberta's warm, encouraging teaching style makes every student feel confident and beautiful on the dance floor, regardless of experience level.",
+    bioKey: 'about_page.bio_roberta',
     specialties: ['Lady Styling', 'Body Isolation', 'Arm Styling', 'Feminine Expression'],
   },
 ]
@@ -138,7 +138,7 @@ function TeacherCard({ teacher, index }) {
             margin: 0,
           }}
         >
-          {teacher.bio}
+          {t(teacher.bioKey)}
         </p>
       </div>
 
