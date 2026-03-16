@@ -9,8 +9,8 @@ const teachers = [
     name: 'Federico Molendi',
     title: 'Head Teacher & Artistic Director',
     initial: 'F',
-    instagram: 'https://www.instagram.com/federicomolendi',
-    instagramHandle: '@federicomolendi',
+    instagram: 'https://www.instagram.com/federico.molendi/',
+    instagramHandle: '@federico.molendi',
     bio: 'Federico is the visionary behind It\'s Salsa Movement. With years of training and performing in Cuba and across Europe, he brings the authentic fire of Cuban salsa and the polished elegance of New York style to every lesson. Federico believes that salsa is not just a dance — it is a dialogue between partners, a celebration of culture, and a window to your inner rhythm. His classes are energetic, precise, and above all, joyful.',
     specialties: ['Cuban Salsa', 'New York On1', 'Choreography', 'Performance'],
   },
@@ -18,8 +18,10 @@ const teachers = [
     name: 'Pavle Popovic',
     title: 'Mambo & On2 Partnerwork Specialist',
     initial: 'P',
-    instagram: 'https://www.instagram.com/pavlepopovicsalsa',
-    instagramHandle: '@pavlepopovicsalsa',
+    instagram: 'https://www.instagram.com/pavlepopovic204/',
+    instagramHandle: '@pavlepopovic204',
+    extraLink: 'https://www.instagram.com/themamboguild/',
+    extraLinkLabel: '@themamboguild',
     bio: 'Pavle specialises in the New York On2 style — the mambo-rooted salsa that pulses with jazz sophistication and precise musicality. Deeply influenced by the legendary instructors of the New York salsa scene, Pavle has developed a teaching method that makes the complex feel accessible. His focus is on fundamental connection, body mechanics, and hearing the clave within the music. Whether you are a beginner discovering On2 for the first time or an intermediate dancer refining your technique, Pavle\'s classes will transform how you move.',
     specialties: ['New York On2', 'Partnerwork', 'Musicality', 'Footwork & Shines'],
   },
@@ -27,15 +29,15 @@ const teachers = [
     name: 'Roberta Bagaglini',
     title: 'Lady Styling Teacher',
     initial: 'R',
-    instagram: 'https://www.instagram.com/robertabagaglini',
-    instagramHandle: '@robertabagaglini',
+    instagram: 'https://www.instagram.com/roberta_bagaglini/',
+    instagramHandle: '@roberta_bagaglini',
     bio: 'Roberta brings grace, power, and soul to lady styling. Trained in Latin dance, contemporary movement, and body isolations, she has crafted a unique approach to feminine expression in salsa. Her classes focus on arm styling, body waves, hip movement, footwork, and the art of being fully present in your own body while dancing with a partner. Roberta\'s warm, encouraging teaching style makes every student feel confident and beautiful on the dance floor, regardless of experience level.',
     specialties: ['Lady Styling', 'Body Isolation', 'Arm Styling', 'Feminine Expression'],
   },
 ]
 
 function TeacherCard({ teacher, index }) {
-  const avatarColors = ['#C41230', '#8B1120', '#A01028']
+  const avatarColors = ['#D4820A', '#b86d08', '#8a5206']
   const avatarBg = avatarColors[index % avatarColors.length]
 
   return (
@@ -50,8 +52,8 @@ function TeacherCard({ teacher, index }) {
         transition: 'border-color 0.3s ease, box-shadow 0.3s ease',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'rgba(196, 18, 48, 0.4)'
-        e.currentTarget.style.boxShadow = '0 12px 40px rgba(196, 18, 48, 0.08)'
+        e.currentTarget.style.borderColor = 'rgba(212, 130, 10, 0.4)'
+        e.currentTarget.style.boxShadow = '0 12px 40px rgba(212, 130, 10, 0.08)'
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.borderColor = '#2a2a2a'
@@ -156,8 +158,8 @@ function TeacherCard({ teacher, index }) {
             <span
               key={s}
               style={{
-                backgroundColor: 'rgba(196, 18, 48, 0.08)',
-                border: '1px solid rgba(196, 18, 48, 0.2)',
+                backgroundColor: 'rgba(212, 130, 10, 0.08)',
+                border: '1px solid rgba(212, 130, 10, 0.2)',
                 color: '#fca5a5',
                 fontSize: '0.75rem',
                 fontWeight: '500',
@@ -171,11 +173,14 @@ function TeacherCard({ teacher, index }) {
         </div>
       </div>
 
-      {/* Instagram link */}
+      {/* Instagram links */}
       <div
         style={{
           padding: '1rem 2rem',
           borderTop: '1px solid #2a2a2a',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.5rem',
         }}
       >
         <a
@@ -198,6 +203,29 @@ function TeacherCard({ teacher, index }) {
           <Instagram size={16} />
           {teacher.instagramHandle}
         </a>
+        {teacher.extraLink && (
+          <a
+            href={teacher.extraLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              color: '#6B7280',
+              textDecoration: 'none',
+              fontSize: '0.875rem',
+              fontWeight: '500',
+              transition: 'color 0.2s ease',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = '#D4820A')}
+            onMouseLeave={(e) => (e.currentTarget.style.color = '#6B7280')}
+          >
+            <Instagram size={16} />
+            {teacher.extraLinkLabel}
+            <span style={{ color: '#4b5563', fontSize: '0.75rem' }}>Online School</span>
+          </a>
+        )}
       </div>
     </div>
   )
@@ -221,7 +249,7 @@ export default function AboutPage() {
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(ellipse 70% 80% at 50% 0%, rgba(196, 18, 48, 0.09) 0%, transparent 70%)',
+              'radial-gradient(ellipse 70% 80% at 50% 0%, rgba(212, 130, 10, 0.09) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -229,7 +257,7 @@ export default function AboutPage() {
           <div style={{ maxWidth: '640px' }}>
             <p
               style={{
-                color: '#C41230',
+                color: '#D4820A',
                 fontSize: '0.75rem',
                 fontWeight: '600',
                 letterSpacing: '0.12em',
@@ -298,7 +326,7 @@ export default function AboutPage() {
         <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 1.5rem', textAlign: 'center' }}>
           <p
             style={{
-              color: '#C41230',
+              color: '#D4820A',
               fontSize: '0.75rem',
               fontWeight: '600',
               letterSpacing: '0.12em',

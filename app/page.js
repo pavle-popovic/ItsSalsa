@@ -44,7 +44,7 @@ function HeroSection() {
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(ellipse 90% 70% at 50% -10%, rgba(196, 18, 48, 0.14) 0%, transparent 65%)',
+            'radial-gradient(ellipse 90% 70% at 50% -10%, rgba(212, 130, 10, 0.14) 0%, transparent 65%)',
           pointerEvents: 'none',
         }}
       />
@@ -140,7 +140,7 @@ function HeroSection() {
               display: 'block',
               fontSize: 'clamp(3.5rem, 10vw, 7.5rem)',
               fontWeight: '800',
-              color: '#C41230',
+              color: '#D4820A',
               letterSpacing: '-0.02em',
             }}
           >
@@ -213,7 +213,7 @@ function HeroSection() {
                   fontFamily: 'var(--font-playfair), "Playfair Display", Georgia, serif',
                   fontSize: '2.25rem',
                   fontWeight: '700',
-                  color: '#C41230',
+                  color: '#D4820A',
                   lineHeight: '1',
                   marginBottom: '0.375rem',
                 }}
@@ -239,7 +239,7 @@ function UpcomingClassesSection({ classes }) {
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <p
             style={{
-              color: '#C41230',
+              color: '#D4820A',
               fontSize: '0.75rem',
               fontWeight: '600',
               letterSpacing: '0.12em',
@@ -317,7 +317,7 @@ function AboutTeaserSection() {
           <div>
             <p
               style={{
-                color: '#C41230',
+                color: '#D4820A',
                 fontSize: '0.75rem',
                 fontWeight: '600',
                 letterSpacing: '0.12em',
@@ -378,17 +378,17 @@ function AboutTeaserSection() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {[
               {
-                icon: <Music size={22} style={{ color: '#C41230' }} />,
+                icon: <Music size={22} style={{ color: '#D4820A' }} />,
                 title: 'Authentic Styles',
                 desc: 'Cuban salsa, New York On2 Mambo, and Lady Styling — rooted in tradition, taught with passion.',
               },
               {
-                icon: <Users size={22} style={{ color: '#C41230' }} />,
+                icon: <Users size={22} style={{ color: '#D4820A' }} />,
                 title: 'All Levels Welcome',
                 desc: 'Whether you have never danced or are refining advanced technique, there is a class for you.',
               },
               {
-                icon: <Star size={22} style={{ color: '#C41230' }} />,
+                icon: <Star size={22} style={{ color: '#D4820A' }} />,
                 title: 'Expert Instructors',
                 desc: 'Three dedicated teachers, each specialists in their style, guiding you every step of the way.',
               },
@@ -411,7 +411,7 @@ function AboutTeaserSection() {
                     width: '44px',
                     height: '44px',
                     borderRadius: '0.5rem',
-                    backgroundColor: 'rgba(196, 18, 48, 0.1)',
+                    backgroundColor: 'rgba(212, 130, 10, 0.1)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -485,7 +485,7 @@ function PricingSection() {
         <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
           <p
             style={{
-              color: '#C41230',
+              color: '#D4820A',
               fontSize: '0.75rem',
               fontWeight: '600',
               letterSpacing: '0.12em',
@@ -524,12 +524,12 @@ function PricingSection() {
               key={plan.name}
               style={{
                 backgroundColor: '#1a1a1a',
-                border: plan.isFeatured ? '1px solid #C41230' : '1px solid #2a2a2a',
+                border: plan.isFeatured ? '1px solid #D4820A' : '1px solid #2a2a2a',
                 borderRadius: '0.875rem',
                 padding: '2rem',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: plan.isFeatured ? '0 0 40px rgba(196, 18, 48, 0.15)' : 'none',
+                boxShadow: plan.isFeatured ? '0 0 40px rgba(212, 130, 10, 0.15)' : 'none',
                 position: 'relative',
               }}
             >
@@ -540,7 +540,7 @@ function PricingSection() {
                     top: '-12px',
                     left: '50%',
                     transform: 'translateX(-50%)',
-                    backgroundColor: '#C41230',
+                    backgroundColor: '#D4820A',
                     color: '#FAFAFA',
                     fontSize: '0.6875rem',
                     fontWeight: '700',
@@ -606,8 +606,8 @@ function PricingSection() {
                         width: '16px',
                         height: '16px',
                         borderRadius: '50%',
-                        backgroundColor: 'rgba(196, 18, 48, 0.15)',
-                        border: '1px solid rgba(196, 18, 48, 0.3)',
+                        backgroundColor: 'rgba(212, 130, 10, 0.15)',
+                        border: '1px solid rgba(212, 130, 10, 0.3)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -619,7 +619,7 @@ function PricingSection() {
                           width: '6px',
                           height: '6px',
                           borderRadius: '50%',
-                          backgroundColor: '#C41230',
+                          backgroundColor: '#D4820A',
                         }}
                       />
                     </div>

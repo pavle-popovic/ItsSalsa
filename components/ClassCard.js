@@ -63,8 +63,8 @@ export default function ClassCard({ classData, onBook }) {
         position: 'relative',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'rgba(196, 18, 48, 0.4)'
-        e.currentTarget.style.boxShadow = '0 8px 32px rgba(196, 18, 48, 0.08)'
+        e.currentTarget.style.borderColor = 'rgba(212, 130, 10, 0.4)'
+        e.currentTarget.style.boxShadow = '0 8px 32px rgba(212, 130, 10, 0.08)'
         e.currentTarget.style.transform = 'translateY(-2px)'
       }}
       onMouseLeave={(e) => {
@@ -81,7 +81,7 @@ export default function ClassCard({ classData, onBook }) {
           top: 0,
           bottom: 0,
           width: '3px',
-          backgroundColor: '#C41230',
+          backgroundColor: '#D4820A',
           borderRadius: '3px 0 0 3px',
         }}
       />
@@ -152,11 +152,11 @@ export default function ClassCard({ classData, onBook }) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <Calendar size={14} style={{ color: '#C41230', flexShrink: 0 }} />
+            <Calendar size={14} style={{ color: '#D4820A', flexShrink: 0 }} />
             <span style={{ color: '#d1d5db', fontSize: '0.875rem' }}>{formatDate(date)}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <Clock size={14} style={{ color: '#C41230', flexShrink: 0 }} />
+            <Clock size={14} style={{ color: '#D4820A', flexShrink: 0 }} />
             <span style={{ color: '#d1d5db', fontSize: '0.875rem' }}>
               {formatTime(time)}
               {duration_minutes && (
@@ -165,11 +165,11 @@ export default function ClassCard({ classData, onBook }) {
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <MapPin size={14} style={{ color: '#C41230', flexShrink: 0 }} />
+            <MapPin size={14} style={{ color: '#D4820A', flexShrink: 0 }} />
             <span style={{ color: '#d1d5db', fontSize: '0.875rem' }}>{location}</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
-            <User size={14} style={{ color: '#C41230', flexShrink: 0 }} />
+            <User size={14} style={{ color: '#D4820A', flexShrink: 0 }} />
             <span style={{ color: '#d1d5db', fontSize: '0.875rem' }}>{instructor}</span>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function ClassCard({ classData, onBook }) {
             style={{
               height: '100%',
               width: `${Math.min(((spots_booked || 0) / (spots_total || 1)) * 100, 100)}%`,
-              backgroundColor: isFull ? '#ef4444' : isAlmostFull ? '#f97316' : '#C41230',
+              backgroundColor: isFull ? '#ef4444' : isAlmostFull ? '#f97316' : '#D4820A',
               borderRadius: '9999px',
               transition: 'width 0.4s ease',
             }}
@@ -243,9 +243,9 @@ export default function ClassCard({ classData, onBook }) {
           onClick={() => !isFull && onBook && onBook(classData)}
           disabled={isFull}
           style={{
-            backgroundColor: isFull ? 'transparent' : '#C41230',
+            backgroundColor: isFull ? 'transparent' : '#D4820A',
             color: isFull ? '#4b5563' : '#FAFAFA',
-            border: isFull ? '1px solid #374151' : '1px solid #C41230',
+            border: isFull ? '1px solid #374151' : '1px solid #D4820A',
             borderRadius: '0.375rem',
             padding: '0.5rem 1.25rem',
             fontSize: '0.8125rem',
@@ -257,16 +257,16 @@ export default function ClassCard({ classData, onBook }) {
           }}
           onMouseEnter={(e) => {
             if (!isFull) {
-              e.currentTarget.style.backgroundColor = '#a50e27'
-              e.currentTarget.style.borderColor = '#a50e27'
+              e.currentTarget.style.backgroundColor = '#b86d08'
+              e.currentTarget.style.borderColor = '#b86d08'
               e.currentTarget.style.transform = 'translateY(-1px)'
-              e.currentTarget.style.boxShadow = '0 4px 16px rgba(196, 18, 48, 0.3)'
+              e.currentTarget.style.boxShadow = '0 4px 16px rgba(212, 130, 10, 0.3)'
             }
           }}
           onMouseLeave={(e) => {
             if (!isFull) {
-              e.currentTarget.style.backgroundColor = '#C41230'
-              e.currentTarget.style.borderColor = '#C41230'
+              e.currentTarget.style.backgroundColor = '#D4820A'
+              e.currentTarget.style.borderColor = '#D4820A'
               e.currentTarget.style.transform = 'translateY(0)'
               e.currentTarget.style.boxShadow = 'none'
             }

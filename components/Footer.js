@@ -55,7 +55,7 @@ export default function Footer() {
                   fontFamily: 'var(--font-playfair), "Playfair Display", Georgia, serif',
                   fontSize: '1.75rem',
                   fontWeight: '700',
-                  color: '#C41230',
+                  color: '#D4820A',
                 }}
               >
                 Salsa
@@ -73,7 +73,7 @@ export default function Footer() {
               Where passion meets rhythm. Discover the joy of salsa in the heart of Roma.
             </p>
             <a
-              href="https://www.instagram.com/itssalsamovement"
+              href="https://www.instagram.com/itsalsamovement/"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -90,7 +90,7 @@ export default function Footer() {
               onMouseLeave={(e) => (e.currentTarget.style.color = '#C9A84C')}
             >
               <Instagram size={18} />
-              @itssalsamovement
+              @itsalsamovement
             </a>
           </div>
 
@@ -189,9 +189,10 @@ export default function Footer() {
             </h4>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               {[
-                { label: 'Federico Molendi', ig: 'https://www.instagram.com/federicomolendi' },
-                { label: 'Pavle Popovic', ig: 'https://www.instagram.com/pavlepopovicsalsa' },
-                { label: 'Roberta Bagaglini', ig: 'https://www.instagram.com/robertabagaglini' },
+                { label: 'Federico Molendi', ig: 'https://www.instagram.com/federico.molendi/' },
+                { label: 'Pavle Popovic', ig: 'https://www.instagram.com/pavlepopovic204/' },
+                { label: 'The Mambo Guild', ig: 'https://www.instagram.com/themamboguild/' },
+                { label: 'Roberta Bagaglini', ig: 'https://www.instagram.com/roberta_bagaglini/' },
               ].map((instructor) => (
                 <li key={instructor.label}>
                   <a

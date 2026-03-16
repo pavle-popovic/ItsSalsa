@@ -69,8 +69,8 @@ export default function ClassesPage() {
   const filterBtnStyle = (id) => ({
     padding: '0.5rem 1.125rem',
     borderRadius: '9999px',
-    border: activeFilter === id ? '1px solid #C41230' : '1px solid #2a2a2a',
-    backgroundColor: activeFilter === id ? 'rgba(196, 18, 48, 0.1)' : 'transparent',
+    border: activeFilter === id ? '1px solid #D4820A' : '1px solid #2a2a2a',
+    backgroundColor: activeFilter === id ? 'rgba(212, 130, 10, 0.1)' : 'transparent',
     color: activeFilter === id ? '#FAFAFA' : '#6B7280',
     fontSize: '0.8125rem',
     fontWeight: '500',
@@ -97,14 +97,14 @@ export default function ClassesPage() {
             position: 'absolute',
             inset: 0,
             background:
-              'radial-gradient(ellipse 70% 80% at 50% 0%, rgba(196, 18, 48, 0.08) 0%, transparent 70%)',
+              'radial-gradient(ellipse 70% 80% at 50% 0%, rgba(212, 130, 10, 0.08) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
         <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', position: 'relative' }}>
           <p
             style={{
-              color: '#C41230',
+              color: '#D4820A',
               fontSize: '0.75rem',
               fontWeight: '600',
               letterSpacing: '0.12em',
@@ -200,7 +200,7 @@ export default function ClassesPage() {
                   width: '40px',
                   height: '40px',
                   border: '2px solid #2a2a2a',
-                  borderTop: '2px solid #C41230',
+                  borderTop: '2px solid #D4820A',
                   borderRadius: '50%',
                   animation: 'spin 0.8s linear infinite',
                 }}
@@ -238,7 +238,7 @@ export default function ClassesPage() {
                   fontFamily: 'var(--font-inter), Inter, sans-serif',
                   transition: 'border-color 0.2s ease',
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#C41230')}
+                onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#D4820A')}
                 onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#2a2a2a')}
               >
                 <RefreshCw size={15} />

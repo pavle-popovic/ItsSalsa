@@ -87,7 +87,7 @@ export default function Navbar() {
               fontFamily: 'var(--font-playfair), "Playfair Display", Georgia, serif',
               fontSize: '1.5rem',
               fontWeight: '700',
-              color: '#C41230',
+              color: '#D4820A',
               letterSpacing: '-0.01em',
             }}
           >
@@ -157,7 +157,7 @@ export default function Navbar() {
                 display: 'block',
                 padding: '0.875rem 0',
                 borderBottom: '1px solid #1a1a1a',
-                color: isActive(link.href) ? '#C41230' : '#FAFAFA',
+                color: isActive(link.href) ? '#D4820A' : '#FAFAFA',
                 textDecoration: 'none',
                 fontFamily: 'var(--font-inter), Inter, sans-serif',
                 fontSize: '0.9375rem',

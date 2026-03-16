@@ -206,7 +206,7 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
           <div>
             <p
               style={{
-                color: '#C41230',
+                color: '#D4820A',
                 fontSize: '0.75rem',
                 fontWeight: '600',
                 letterSpacing: '0.1em',
@@ -272,13 +272,13 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Calendar size={14} style={{ color: '#C41230' }} />
+              <Calendar size={14} style={{ color: '#D4820A' }} />
               <span style={{ color: '#d1d5db', fontSize: '0.875rem' }}>
                 {formatDate(selectedClass.date)}
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Clock size={14} style={{ color: '#C41230' }} />
+              <Clock size={14} style={{ color: '#D4820A' }} />
               <span style={{ color: '#d1d5db', fontSize: '0.875rem' }}>
                 {formatTime(selectedClass.time)}
               </span>
@@ -364,8 +364,8 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 style={errors.name ? inputErrorStyle : inputStyle}
                 onFocus={(e) => {
                   if (!errors.name) {
-                    e.target.style.borderColor = '#C41230'
-                    e.target.style.boxShadow = '0 0 0 2px rgba(196, 18, 48, 0.15)'
+                    e.target.style.borderColor = '#D4820A'
+                    e.target.style.boxShadow = '0 0 0 2px rgba(212, 130, 10, 0.15)'
                   }
                 }}
                 onBlur={(e) => {
@@ -393,8 +393,8 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 style={errors.email ? inputErrorStyle : inputStyle}
                 onFocus={(e) => {
                   if (!errors.email) {
-                    e.target.style.borderColor = '#C41230'
-                    e.target.style.boxShadow = '0 0 0 2px rgba(196, 18, 48, 0.15)'
+                    e.target.style.borderColor = '#D4820A'
+                    e.target.style.boxShadow = '0 0 0 2px rgba(212, 130, 10, 0.15)'
                   }
                 }}
                 onBlur={(e) => {
@@ -426,8 +426,8 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                 placeholder="+39 000 000 0000"
                 style={inputStyle}
                 onFocus={(e) => {
-                  e.target.style.borderColor = '#C41230'
-                  e.target.style.boxShadow = '0 0 0 2px rgba(196, 18, 48, 0.15)'
+                  e.target.style.borderColor = '#D4820A'
+                  e.target.style.boxShadow = '0 0 0 2px rgba(212, 130, 10, 0.15)'
                 }}
                 onBlur={(e) => {
                   e.target.style.borderColor = '#2a2a2a'
@@ -451,8 +451,8 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                         width: '100%',
                         padding: '1rem 1.125rem',
                         borderRadius: '0.5rem',
-                        border: isSelected ? '1px solid #C41230' : '1px solid #2a2a2a',
-                        backgroundColor: isSelected ? 'rgba(196, 18, 48, 0.08)' : '#1a1a1a',
+                        border: isSelected ? '1px solid #D4820A' : '1px solid #2a2a2a',
+                        backgroundColor: isSelected ? 'rgba(212, 130, 10, 0.08)' : '#1a1a1a',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -460,7 +460,7 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                         gap: '1rem',
                         transition: 'all 0.2s ease',
                         textAlign: 'left',
-                        boxShadow: isSelected ? '0 0 0 1px rgba(196, 18, 48, 0.2)' : 'none',
+                        boxShadow: isSelected ? '0 0 0 1px rgba(212, 130, 10, 0.2)' : 'none',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -469,7 +469,7 @@ export default function BookingModal({ isOpen, onClose, selectedClass }) {
                             width: '18px',
                             height: '18px',
                             borderRadius: '50%',
-                            border: isSelected ? '5px solid #C41230' : '2px solid #4b5563',
+                            border: isSelected ? '5px solid #D4820A' : '2px solid #4b5563',
                             backgroundColor: 'transparent',
                             flexShrink: 0,
                             transition: 'all 0.2s ease',

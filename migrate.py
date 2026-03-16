@@ -1,33 +1,80 @@
 """
-It's Salsa Movement — Supabase migration runner
+It's Salsa Movement - Supabase migration runner
 Reads supabase/schema.sql and runs it against the Supabase PostgreSQL database.
 
 Usage:
-    python migrate.py --password YOUR_DB_PASSWORD
+    python migrate.py --uri "postgresql://postgres.REF:PASSWORD@HOST:PORT/postgres"
 
-Where to find the password:
-    Supabase Dashboard → Settings → Database → Database password
+Where to get the URI:
+    Supabase Dashboard > Settings > Database > Connection string > URI tab
+    Replace [YOUR-PASSWORD] in that string with your actual password.
+
+You can also save it to .env as:
+    Supabase_URI = postgresql://...
 """
 
 import argparse
 import sys
 import re
+import os
+from urllib.parse import quote, urlparse, urlunparse
 import psycopg2
-from psycopg2 import sql
 
-SUPABASE_PROJECT_REF = "lbiuyyblegqcycgzcqru"
-SUPABASE_DB_HOST = f"db.{SUPABASE_PROJECT_REF}.supabase.co"
-SUPABASE_DB_PORT = 5432
-SUPABASE_DB_NAME = "postgres"
-SUPABASE_DB_USER = "postgres"
 SCHEMA_FILE = "supabase/schema.sql"
+ENV_FILE = ".env"
+
+
+def read_env(key):
+    """Read a key from the .env file (format: Key = value)."""
+    if not os.path.exists(ENV_FILE):
+        return None
+    with open(ENV_FILE, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line.lower().startswith(key.lower()):
+                parts = line.split('=', 1)
+                if len(parts) == 2:
+                    return parts[1].strip()
+    return None
+
+
+def find_uri_in_env():
+    """Scan .env for any line containing a postgresql:// URI."""
+    for fname in [ENV_FILE, '.env.local']:
+        if not os.path.exists(fname):
+            continue
+        with open(fname, 'r', encoding='utf-8') as f:
+            for line in f:
+                if 'postgresql://' in line or 'postgres://' in line:
+                    # Extract just the URI part
+                    for part in line.split():
+                        if part.startswith('postgresql://') or part.startswith('postgres://'):
+                            return part
+                    # Try after '='
+                    if '=' in line:
+                        val = line.split('=', 1)[1].strip()
+                        if val.startswith('postgresql://') or val.startswith('postgres://'):
+                            return val
+    return None
+
+
+def inject_password_into_uri(uri, password):
+    """Replace [YOUR-PASSWORD] placeholder or inject password into URI."""
+    if '[YOUR-PASSWORD]' in uri:
+        return uri.replace('[YOUR-PASSWORD]', quote(password, safe=''))
+    # If no placeholder, try to inject into the URI directly
+    parsed = urlparse(uri)
+    if not parsed.password:
+        netloc = f"{parsed.username}:{quote(password, safe='')}@{parsed.hostname}"
+        if parsed.port:
+            netloc += f":{parsed.port}"
+        parsed = parsed._replace(netloc=netloc)
+    return urlunparse(parsed)
 
 
 def parse_sql_statements(sql_text):
-    """Split SQL text into individual executable statements."""
-    # Remove comments
+    """Split SQL into individual statements, respecting $$ dollar-quoting."""
     sql_text = re.sub(r'--[^\n]*', '', sql_text)
-    # Split on semicolons but keep function bodies intact (between $$ markers)
     statements = []
     current = []
     in_dollar_quote = False
@@ -37,10 +84,8 @@ def parse_sql_statements(sql_text):
         if not stripped:
             continue
 
-        # Track $$ dollar quoting (used in PL/pgSQL functions)
         if '$$' in line:
-            count = line.count('$$')
-            if count % 2 != 0:
+            if line.count('$$') % 2 != 0:
                 in_dollar_quote = not in_dollar_quote
 
         current.append(line)
@@ -51,7 +96,6 @@ def parse_sql_statements(sql_text):
                 statements.append(stmt)
             current = []
 
-    # Catch any trailing statement without semicolon
     if current:
         stmt = '\n'.join(current).strip()
         if stmt:
@@ -60,33 +104,26 @@ def parse_sql_statements(sql_text):
     return statements
 
 
-def run_migration(password):
-    print(f"\nConnecting to Supabase PostgreSQL...")
-    print(f"  Host:     {SUPABASE_DB_HOST}")
-    print(f"  Database: {SUPABASE_DB_NAME}")
-    print(f"  User:     {SUPABASE_DB_USER}")
-    print()
+def run_migration(conn_uri):
+    print("\nConnecting to Supabase PostgreSQL...")
+
+    # Add SSL if not already in URI
+    if 'sslmode' not in conn_uri:
+        sep = '&' if '?' in conn_uri else '?'
+        conn_uri = conn_uri + sep + 'sslmode=require&connect_timeout=15'
 
     try:
-        conn = psycopg2.connect(
-            host=SUPABASE_DB_HOST,
-            port=SUPABASE_DB_PORT,
-            dbname=SUPABASE_DB_NAME,
-            user=SUPABASE_DB_USER,
-            password=password,
-            connect_timeout=15,
-            sslmode='require',
-        )
+        conn = psycopg2.connect(conn_uri)
         conn.autocommit = True
         cursor = conn.cursor()
-        print("Connected successfully.\n")
+        # Print which host we connected to
+        parsed = urlparse(conn_uri)
+        print(f"Connected to {parsed.hostname}:{parsed.port or 5432}\n")
     except psycopg2.OperationalError as e:
-        print(f"Connection failed: {e}")
-        print("\nMake sure your password is correct.")
-        print("Find it at: Supabase Dashboard → Settings → Database → Database password")
+        print(f"Connection failed: {str(e).strip().splitlines()[0]}")
+        print("\nGet the correct URI from: Supabase Dashboard > Settings > Database > Connection string")
         sys.exit(1)
 
-    # Read schema file
     try:
         with open(SCHEMA_FILE, 'r', encoding='utf-8') as f:
             schema_sql = f.read()
@@ -95,53 +132,61 @@ def run_migration(password):
         sys.exit(1)
 
     statements = parse_sql_statements(schema_sql)
-    print(f"Running {len(statements)} SQL statements from {SCHEMA_FILE}...\n")
+    print(f"Running {len(statements)} SQL statements...\n")
 
-    success = 0
-    skipped = 0
-    failed = 0
+    success = skipped = failed = 0
 
     for i, stmt in enumerate(statements, 1):
-        # Get a short preview of the statement for logging
-        first_line = stmt.split('\n')[0].strip()[:80]
-        print(f"  [{i}/{len(statements)}] {first_line}")
-
+        preview = stmt.split('\n')[0].strip()[:75]
+        print(f"  [{i:02d}/{len(statements)}] {preview}")
         try:
             cursor.execute(stmt)
             print(f"           OK")
             success += 1
         except psycopg2.Error as e:
-            error_msg = str(e).strip().split('\n')[0]
-            # Treat "already exists" errors as skipped (idempotent re-runs)
-            if 'already exists' in error_msg.lower() or 'duplicate' in error_msg.lower():
+            msg = str(e).strip().split('\n')[0]
+            if 'already exists' in msg.lower() or 'duplicate' in msg.lower():
                 print(f"           SKIPPED (already exists)")
                 skipped += 1
             else:
-                print(f"           ERROR: {error_msg}")
+                print(f"           FAILED: {msg}")
                 failed += 1
 
     cursor.close()
     conn.close()
 
-    print(f"\n{'='*50}")
-    print(f"Migration complete:")
+    print(f"\n{'='*52}")
     print(f"  Succeeded : {success}")
-    print(f"  Skipped   : {skipped} (already existed)")
+    print(f"  Skipped   : {skipped}  (already existed, safe to ignore)")
     print(f"  Failed    : {failed}")
-    print(f"{'='*50}")
+    print(f"{'='*52}")
 
     if failed == 0:
-        print("\nDatabase is ready. Start the dev server with: npm run dev")
+        print("\nDatabase is ready. Run: npm run dev")
     else:
-        print(f"\n{failed} statement(s) failed. Check the errors above.")
+        print(f"\n{failed} statement(s) failed - check errors above.")
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Run Supabase schema migration")
-    parser.add_argument(
-        '--password', '-p',
-        required=True,
-        help='Supabase database password (Supabase Dashboard → Settings → Database)',
-    )
+    parser.add_argument('--uri', '-u', help='Full PostgreSQL connection URI')
     args = parser.parse_args()
-    run_migration(args.password)
+
+    uri = args.uri or read_env('Supabase_URI') or find_uri_in_env()
+
+    if not uri:
+        print("No connection URI found. Paste your URI from:")
+        print("  Supabase Dashboard > Settings > Database > Connection string > URI tab")
+        print()
+        try:
+            uri = input("Paste URI here: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            sys.exit(1)
+        if not uri:
+            sys.exit(1)
+
+    password = read_env('Supabase_Password')
+    if password and '[YOUR-PASSWORD]' in uri:
+        uri = inject_password_into_uri(uri, password)
+
+    run_migration(uri)
