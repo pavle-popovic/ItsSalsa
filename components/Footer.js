@@ -1,0 +1,252 @@
+'use client'
+
+import Link from 'next/link'
+import { Instagram } from 'lucide-react'
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear()
+
+  return (
+    <footer
+      style={{
+        backgroundColor: '#080808',
+        borderTop: '1px solid #C9A84C22',
+      }}
+    >
+      {/* Main footer content */}
+      <div
+        style={{
+          maxWidth: '1200px',
+          margin: '0 auto',
+          padding: '4rem 1.5rem 2rem',
+        }}
+      >
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '3rem',
+            marginBottom: '3rem',
+          }}
+        >
+          {/* Brand column */}
+          <div>
+            <Link
+              href="/"
+              style={{
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'baseline',
+                marginBottom: '1rem',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-playfair), "Playfair Display", Georgia, serif',
+                  fontSize: '1.75rem',
+                  fontWeight: '700',
+                  color: '#FAFAFA',
+                }}
+              >
+                It's{' '}
+              </span>
+              <span
+                style={{
+                  fontFamily: 'var(--font-playfair), "Playfair Display", Georgia, serif',
+                  fontSize: '1.75rem',
+                  fontWeight: '700',
+                  color: '#C41230',
+                }}
+              >
+                Salsa
+              </span>
+            </Link>
+            <p
+              style={{
+                color: '#6B7280',
+                fontSize: '0.9rem',
+                lineHeight: '1.7',
+                marginBottom: '1.5rem',
+                marginTop: '0.25rem',
+              }}
+            >
+              Where passion meets rhythm. Discover the joy of salsa in the heart of Roma.
+            </p>
+            <a
+              href="https://www.instagram.com/itssalsamovement"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                color: '#C9A84C',
+                textDecoration: 'none',
+                fontSize: '0.875rem',
+                fontWeight: '500',
+                transition: 'color 0.2s ease',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#FAFAFA')}
+              onMouseLeave={(e) => (e.currentTarget.style.color = '#C9A84C')}
+            >
+              <Instagram size={18} />
+              @itssalsamovement
+            </a>
+          </div>
+
+          {/* Navigation column */}
+          <div>
+            <h4
+              style={{
+                color: '#FAFAFA',
+                fontSize: '0.8125rem',
+                fontWeight: '600',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                marginBottom: '1.25rem',
+              }}
+            >
+              Navigation
+            </h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {[
+                { href: '/', label: 'Home' },
+                { href: '/classes', label: 'Classes' },
+                { href: '/about', label: 'About Us' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    style={{
+                      color: '#6B7280',
+                      textDecoration: 'none',
+                      fontSize: '0.9rem',
+                      transition: 'color 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#FAFAFA')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#6B7280')}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Classes column */}
+          <div>
+            <h4
+              style={{
+                color: '#FAFAFA',
+                fontSize: '0.8125rem',
+                fontWeight: '600',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                marginBottom: '1.25rem',
+              }}
+            >
+              Classes
+            </h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {[
+                'Salsa Beginners',
+                'Mambo On2',
+                'Lady Styling',
+                'Salsa Open Level',
+              ].map((item) => (
+                <li key={item}>
+                  <Link
+                    href="/classes"
+                    style={{
+                      color: '#6B7280',
+                      textDecoration: 'none',
+                      fontSize: '0.9rem',
+                      transition: 'color 0.2s ease',
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#FAFAFA')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#6B7280')}
+                  >
+                    {item}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Instructors & Contact */}
+          <div>
+            <h4
+              style={{
+                color: '#FAFAFA',
+                fontSize: '0.8125rem',
+                fontWeight: '600',
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                marginBottom: '1.25rem',
+              }}
+            >
+              Our Instructors
+            </h4>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {[
+                { label: 'Federico Molendi', ig: 'https://www.instagram.com/federicomolendi' },
+                { label: 'Pavle Popovic', ig: 'https://www.instagram.com/pavlepopovicsalsa' },
+                { label: 'Roberta Bagaglini', ig: 'https://www.instagram.com/robertabagaglini' },
+              ].map((instructor) => (
+                <li key={instructor.label}>
+                  <a
+                    href={instructor.ig}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: '#6B7280',
+                      textDecoration: 'none',
+                      fontSize: '0.9rem',
+                      transition: 'color 0.2s ease',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.4rem',
+                    }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#FAFAFA')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = '#6B7280')}
+                  >
+                    <Instagram size={13} />
+                    {instructor.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div style={{ marginTop: '1.5rem' }}>
+              <p style={{ color: '#6B7280', fontSize: '0.875rem', marginBottom: '0.25rem' }}>
+                Dance Studio Roma
+              </p>
+              <p style={{ color: '#6B7280', fontSize: '0.875rem' }}>
+                Via Example 1, Roma
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div
+          style={{
+            borderTop: '1px solid #2a2a2a',
+            paddingTop: '1.5rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '1rem',
+          }}
+        >
+          <p style={{ color: '#4b5563', fontSize: '0.8125rem', margin: 0 }}>
+            &copy; {currentYear} It&apos;s Salsa Movement. All rights reserved.
+          </p>
+          <p style={{ color: '#374151', fontSize: '0.8125rem', margin: 0 }}>
+            Crafted with passion for dance
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}
